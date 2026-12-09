@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds include equality. At n = 1 the second bound becomes s ≤ m and the smaller argument becomes m.",
+      "clause": "odd-prime-parameters",
+      "conclusion": "Each admissible tuple must satisfy both the congruence of the even ratios and the right ratio's noncongruence to zero.",
+      "definitions": "For prime natural p, p ≠ 2 selects exactly the odd primes. The natural n − 1 denotes the predecessor under n > 0.",
+      "dependencies": "The target uses Mathlib natural primality and natural exponentiation, with positive n ensuring ordinary predecessor arithmetic.",
+      "hypotheses": "The premises retain positivity for all three indices and both bounds s ≤ mp and s ≤ mp^(n−1) from the conjecture.",
+      "nonvacuity": "The declared instance p = 3, m = 5, n = 2, s = 7 satisfies positivity and both inclusive bounds, which there are 7 ≤ 15.",
+      "quantifiers": "The theorem quantifies over each natural p and then every triple of natural m, n, and s satisfying the displayed premises.",
+      "scope_and_credit": "Kimoto and Wakayama pose both weight assertions in Conjecture 3.6. The numbered target states the odd-prime even-weight assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j = 0 read uses the initial second row. The j = 1 step uses k = 0 and writes the initial values for index one.",
+      "clause": "even-sequence-initial-values",
+      "conclusion": "The entry at j = 0 is one exactly at weight 2. At j = 1 the values for weights 2 and 4 are 3/4 and 1, with zero thereafter.",
+      "definitions": "The index s represents the even weight 2s+2, so t = 0, t = 1 and t ≥ 2 in the row represent weights 2, 4 and ≥ 6.",
+      "dependencies": "The list range includes the last needed weight s, and the Nat.rec state carries both the current and preceding row.",
+      "hypotheses": "The row stores rational values for every t from zero through s, including the requested weight index s at every step.",
+      "nonvacuity": "The initial weight-2 entry at index zero is one and that at index one is 3/4, so these rows carry actual rational data.",
+      "quantifiers": "The initial rows determine A_s(0) and A_s(1) for every natural s, including the two lowest even weights used by higher rows.",
+      "scope_and_credit": "The values come from the even entries of Kimoto and Wakayama's initial-value table on p. 23, with weight 2s+2 replacing k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the branch supplies zero for the lower weight, giving the homogeneous recurrence for normalized weight 2. At t > 0 it reads t−1 within the stored row.",
+      "clause": "even-sequence-recurrence",
+      "conclusion": "Solving (3.22) for A_t(j) gives the preceding row with coefficient 8j²−8j+3, the row before it with coefficient −4(j−1)², and the lower weight term with coefficient 4, all divided by 4j².",
+      "definitions": "In the later step j = k+1, the second and first entries of the state are respectively the rows for j−1 and j−2.",
+      "dependencies": "The row recurrence uses (3.22), the starting values and the weight-2 base case J̃₂(j)=J₂(j)/J₂(0), alongside the source's J₀(j)=0 convention.",
+      "hypotheses": "Here k ≥ 1 and j ≥ 2, which makes the backward indices valid and the rational coefficient 4j² invertible.",
+      "nonvacuity": "Both initial rows are specified, and 4j² is nonzero for every j ≥ 2. The recurrence then determines each requested rational entry.",
+      "quantifiers": "For all natural weight indices t up to s, the later row is determined at every sequence index j ≥ 2.",
+      "scope_and_credit": "The recurrence is Kimoto and Wakayama's (3.22). The indexing A_t(j) records its even part and the list recursion evaluates that same recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero difference satisfies this relation with a = 0 and b = 1 for every allowed p and n, including n = 1.",
+      "clause": "rational-congruence",
+      "conclusion": "RatCongr expresses that the difference is in p^n times the localization of the integers at p, the rational prime-power congruence used here.",
+      "definitions": "Since p ∤ b forces b ≠ 0, the equality represents x−y as p^n a/b with b prime to p. Commutativity gives the displayed product b(x−y).",
+      "dependencies": "The definition uses integer divisibility and the rational casts of integers. The paper's rational p-adic notation is set out around Remark 3.4 and Lemma 3.8.",
+      "hypotheses": "In the target p is prime. The localization condition lies on the integer witness b, while casts of a, b and p in the equality are rational.",
+      "nonvacuity": "The relation can hold, as at x = y, and can fail, as for a difference of one at an odd prime with positive n.",
+      "quantifiers": "The relation takes p and n as natural parameters and x and y as rational inputs. The integer witnesses a and b are existentially quantified.",
+      "scope_and_credit": "The paper writes congruences of rational numbers and uses p-adic orders. The frozen manuscript gives their witness-based interpretation for this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the left ratio has numerator equal to the denominator. At n = 2 the right ratio has numerator equal to that denominator. Such a ratio equals one when its denominator is nonzero.",
+      "clause": "even-ratios-and-nonzero",
+      "conclusion": "The first conjunct compares powers 2sn and 2s(n−1) with arguments mp^n and mp^(n−1). The second negates the congruence of the same right ratio to zero.",
+      "definitions": "A_s(j) abbreviates J̃ at even weight 2s+2. The denominator is p^(2s) A_s(mp) in both ratios, and each comparison uses modulus p^n.",
+      "dependencies": "The proposition uses the recurrence-defined normalized numbers and RatCongr at exponent n, including the second occurrence of the right ratio.",
+      "hypotheses": "The typed ratios are rational and their subscripts are natural. The theorem retains both size bounds of the conjecture through both conjuncts.",
+      "nonvacuity": "The fixed refutation uses p = 3 and n = 2 with a nonzero common denominator. It contradicts the first conjunct modulo nine.",
+      "quantifiers": "Both conjuncts are required at every tuple satisfying the outer prime, positivity and size conditions of the target proposition.",
+      "scope_and_credit": "The second display is the authors' even-weight assertion. Their Theorem 3.10 proves a related numerator congruence under 1 ≤ m < p². TrureTuring supplies the fixed refutation of the ratio assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonzero denominator Lean and usual rational division agree. For a zero denominator the noncongruence obligation rules out that tuple.",
+      "clause": "division-at-zero",
+      "conclusion": "If the denominator is zero, the right value is zero and RatCongr p n 0 0 holds, making the required negation false. Thus success entails well-defined ordinary fractions.",
+      "definitions": "Rational division in Lean is total, and division by zero gives zero. The source's displayed ratios ordinarily require a nonzero common denominator.",
+      "dependencies": "This check uses Lean rational division and the RatCongr witness a = 0, b = 1 for equality to zero at an allowed prime.",
+      "hypotheses": "A zero denominator is considered as a boundary of the stated universal ratio assertion. The Lean expression itself is formed without a denominator hypothesis.",
+      "nonvacuity": "The registered disproof has a nonzero denominator and the right ratio equals one, so the refutation occurs with ordinarily defined ratios.",
+      "quantifiers": "The declared arithmetic convention applies uniformly to the rational denominators at every parameter tuple in the frozen target.",
+      "scope_and_credit": "The two formal display obligations come from Conjecture 3.6. The frozen README discloses Lean's division convention as a formalization detail.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fce1f5a124e22696e72bfe6b8c7f2c875aca55e933753a74112630478f9b5101",
+  "repository": "lean4human/L4H-20261209-180333-F07E-KimotoWakayamaEvenAperyCongruence",
+  "reviewer_operation": "site-review-STNc_l1el9nMujteEx20nrEVSg5pZbNUakuGeWzconk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README's original statement and assumptions were checked against Conjecture 3.6 and §3.4 of arXiv:1905.01775v2 and against the frozen Lean bytes. The clauses account for every prime, positivity and size condition, the even weight and its initial values and recurrence, the rational congruence, the common-denominator ratios and the right-hand noncongruence. The README also specifies the division boundary. The odd-weight display and related numerator conjecture have their own paper coordinates. The original question is attributed to Kimoto and Wakayama and the fixed disproof to TrureTuring.",
+  "source_digest": "9381f4feec270cfe28c74881b4cf39aec61947fe873e23f1dcf59122630ea417",
+  "target_id": "proposition"
+}
