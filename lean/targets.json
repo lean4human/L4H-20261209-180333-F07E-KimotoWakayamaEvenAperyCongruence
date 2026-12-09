@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180333-F07E-KimotoWakayamaEvenAperyCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an odd prime $p$ and positive integers $m,n,s$ with $s\\le mp$ and $s\\le mp^{n-1}$, let $A_s(j)=\\widetilde J_{2s+2}(j)$ denote the normalized even-weight Apéry-like numbers of Kimoto and Wakayama. The even-weight assertion of Conjecture 3.6 asks whether the two ratios are congruent modulo $p^n$ and whether the right-hand ratio is nonzero modulo $p^n$ for every such choice.\n\n$$\\frac{p^{2sn} A_s(mp^n)}{p^{2s} A_s(mp)} \\equiv \\frac{p^{2s(n-1)} A_s(mp^{n-1})}{p^{2s} A_s(mp)} \\not\\equiv 0 \\pmod{p^n}.$$",
+          "title": "Kimoto–Wakayama Conjecture 3.6 on normalized Apéry-like congruences (even weight, odd primes)",
+          "value": "The conjecture tests whether congruence patterns suggested by modularity persist after normalization at every even weight and successive prime-power indices."
+        },
+        "zh": {
+          "statement": "设 $p$ 为奇素数，$m,n,s$ 为正整数，满足 $s\\le mp$ 且 $s\\le mp^{n-1}$。记 $A_s(j)=\\widetilde J_{2s+2}(j)$ 为 Kimoto 与 Wakayama 定义的偶权规范化类阿佩里数。猜想 3.6 的偶权断言问，对每组满足条件的参数，下列两个比值是否模 $p^n$ 同余，且右侧比值是否模 $p^n$ 非零。\n\n$$\\frac{p^{2sn} A_s(mp^n)}{p^{2s} A_s(mp)} \\equiv \\frac{p^{2s(n-1)} A_s(mp^{n-1})}{p^{2s} A_s(mp)} \\not\\equiv 0 \\pmod{p^n}.$$",
+          "title": "Kimoto–Wakayama 猜想 3.6：奇素数下偶权规范化类阿佩里数的同余",
+          "value": "偶权猜想检验生成函数的模性所提示的同余规律，能否在规范化之后延续到各偶权以及相邻的素数幂指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kazufumi Kimoto",
+          "Masato Wakayama"
+        ],
+        "locator": "§3.5, p. 25, Conjecture 3.6, second displayed congruence (even weight). The Lean target takes p to be an odd prime.",
+        "path": "README.md",
+        "prior_credit": "Kimoto and Wakayama posed Conjecture 3.6. Their Theorem 3.10 establishes the even-weight congruence before division by the common denominator for 1 ≤ m < p². The cited fixed TrureTuring declaration refutes the even-weight ratio assertion for odd primes at (p, m, n, s) = (3, 5, 2, 7).",
+        "revision": "2a11046705f3cdea842288d90beac71af60621ef",
+        "sha256": "9381f4feec270cfe28c74881b4cf39aec61947fe873e23f1dcf59122630ea417"
+      },
+      "state": "preparing",
+      "target_digest": "b085d80dbf22d9b308093fabe289788402c3969d6974eb0ea451cfc64f79f0fa"
+    }
+  }
 }
