@@ -24,6 +24,30 @@
           "value": "偶权猜想检验生成函数的模性所提示的同余规律，能否在规范化之后延续到各偶权以及相邻的素数幂指标。"
         }
       },
+      "review": {
+        "boundary_cases": "Both index inequalities include equality. Positive n makes n−1 valid, the initial sequence rows are j = 0 and j = 1, and a vanishing common denominator fails the noncongruence condition under Lean division.",
+        "correspondence": {
+          "conclusion": "The Lean conjunction asserts congruence of the two common-denominator ratios modulo p^n and denies congruence of the right ratio to zero modulo that same p^n.",
+          "correspondence": "The frozen source and Lean agree on the weight, exponents, index shifts, shared divisor, modulus, and membership conditions. The Lean recurrence solves the displayed recurrence for the new rational entry.",
+          "definitions": "The even specialization of §3.4 gives weight 2s+2, the initial rows, and recurrence (3.22). The Lean rational congruence spells out membership of the difference in p^n times the local integers at p.",
+          "hypotheses": "The target requires natural p with p.Prime and p ≠ 2, positive natural m, n and s, and both inclusive bounds s ≤ mp and s ≤ mp^(n−1).",
+          "reviewer": "site-review-STNc_l1el9nMujteEx20nrEVSg5pZbNUakuGeWzconk",
+          "scope": "The frozen proposition states the odd-prime even-weight question in its original positive direction. Its negation is supplied by the separately attributed fixed TrureTuring declaration.",
+          "source_statement": "The frozen statement presents the second display of Conjecture 3.6 on p. 25 of arXiv:1905.01775v2, with the odd-prime scope indicated in the title and preceding prose."
+        },
+        "dependencies": "The target relies on the normalized sequences of §3.4 and p-adic congruence in §3.5. The original paper's Theorem 3.10 gives the numerator comparison. The downstream disproof applies the fixed upstream result.",
+        "domains": "Indices p, m, n, s and j are natural numbers. All normalized sequence values and quotients are rational, and the congruence witnesses are integers.",
+        "evidence": {
+          "audit_sha256": "cc688f88d1fef60bb609e3271c4f45251cb875d70b47b0731047aff3d471b8d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fce1f5a124e22696e72bfe6b8c7f2c875aca55e933753a74112630478f9b5101"
+        },
+        "nonvacuity": "The registered tuple (3, 5, 2, 7) satisfies the odd-prime premise, positivity and both bounds. Its common denominator is nonzero according to the fixed upstream instance.",
+        "preparer": "site-publication-2a11046705f3cdea842288d90beac71af60621ef",
+        "reviewer": "site-review-STNc_l1el9nMujteEx20nrEVSg5pZbNUakuGeWzconk",
+        "source_sha256": "9381f4feec270cfe28c74881b4cf39aec61947fe873e23f1dcf59122630ea417",
+        "target_digest": "b085d80dbf22d9b308093fabe289788402c3969d6974eb0ea451cfc64f79f0fa"
+      },
       "source": {
         "authors": [
           "Kazufumi Kimoto",
@@ -35,7 +59,7 @@
         "revision": "2a11046705f3cdea842288d90beac71af60621ef",
         "sha256": "9381f4feec270cfe28c74881b4cf39aec61947fe873e23f1dcf59122630ea417"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b085d80dbf22d9b308093fabe289788402c3969d6974eb0ea451cfc64f79f0fa"
     }
   }
